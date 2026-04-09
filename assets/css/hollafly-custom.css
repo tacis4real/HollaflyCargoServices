@@ -1,0 +1,98 @@
+/* HOLLAFLY Custom Overrides */
+/* NAV FIX NOTE:
+   The template uses .header-style1 which sets nav links to white (#fff), intended for
+   use over dark hero/banner sections. Inner pages require the banner section to include
+   the `top-position1` class (margin-top: -96px) so the dark banner background extends
+   behind the transparent header, keeping white nav links visible at page load.
+   On scroll, the JS adds `scrollHeader` to <header>, which makes the navbar-default
+   position:fixed with a white background and switches nav links to dark (#003751).
+   Inner page banners also need sufficient top-padding (pt-14/pt-md-16) to ensure the
+   page title content appears below the header (not hidden behind it).
+   See: about.html, services.html, rates.html, contact.html banner sections. */
+
+/* Ensure WOW-animated elements are always visible as a fallback.
+   WOW.js sets visibility:hidden on .wow elements before animating them in.
+   This override prevents content from remaining invisible if scroll events
+   don't fire or if the element is already in or near the viewport on load. */
+.wow {
+    visibility: visible !important;
+}
+
+
+/* Brand logo text styling in navbar */
+.navbar-brand .hollafly-logo-text {
+    font-size: 1.4rem;
+    font-weight: 800;
+    letter-spacing: -0.5px;
+    color: #ffffff;
+    text-decoration: none;
+}
+
+/* The HOLLAFLY logo (456x126px) is a landscape image matching the template logo proportions.
+   No max-height override needed — the template's default 63px (desktop) / 47px (mobile)
+   from plugins.css is the correct size and keeps the header at the ~96px height that
+   the top-position1 class (margin-top: -96px) is designed to compensate for. */
+
+/* Inner page banner */
+.inner-page-banner {
+    background-size: cover;
+    background-position: center;
+    padding: 100px 0;
+}
+
+/* Rate table improvements */
+.table thead th {
+    white-space: nowrap;
+}
+
+.table td {
+    white-space: nowrap;
+    font-size: 0.875rem;
+}
+
+/* Zone card hover */
+.card {
+    transition: box-shadow 0.2s ease-in-out;
+}
+
+.card:hover {
+    box-shadow: 0 4px 20px rgba(0,0,0,0.12) !important;
+}
+
+/* Service list items */
+.service-check-list li {
+    padding: 4px 0;
+}
+
+/* CTA section text */
+.cta-text-block p {
+    opacity: 0.9;
+}
+
+/* HOLLAFLY footer logo: square image needs explicit sizing for dark footer */
+.footer-logo img {
+    max-height: 70px;
+    width: auto;
+}
+
+/* Footer list style override */
+footer .list-style04 li span {
+    font-weight: 600;
+    color: #fff;
+    opacity: 0.7;
+}
+
+/* Breadcrumb on inner pages */
+.breadcrumb-item a {
+    opacity: 0.8;
+}
+
+/* Responsive rate table notice */
+@media (max-width: 768px) {
+    .table-responsive-note {
+        display: block;
+        font-size: 0.8rem;
+        color: #666;
+        margin-bottom: 0.5rem;
+    }
+}
